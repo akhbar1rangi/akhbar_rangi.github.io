@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اخبار رنگی | درگاه خبری</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --walnut-dark:#2b3320;
+    --walnut:#3e4a2c;
+    --walnut-mid:#5c6b3f;
+    --gold:#c9a227;
+    --gold-bright:#e6c258;
+    --parchment:#f4efdf;
+    --parchment-2:#ece3cb;
+    --ink:#211f14;
+    --line:#d8cca4;
+    --danger:#a33a2c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--parchment);color:var(--ink);font-family:'Vazirmatn',sans-serif;line-height:1.7;}
+  a{color:inherit;text-decoration:none;cursor:pointer;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  body::before{
+    content:"";position:fixed;inset:0;
+    background-image:radial-gradient(circle at 20% 20%, rgba(60,74,44,0.05), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(201,162,39,0.06), transparent 45%);
+    pointer-events:none;z-index:0;
+  }
+  .ticker-bar{background:var(--walnut-dark);color:var(--gold-bright);font-size:0.82rem;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--gold);position:relative;z-index:5;}
+  .ticker-label{background:var(--gold);color:var(--walnut-dark);font-weight:800;padding:6px 16px;white-space:nowrap;flex-shrink:0;}
+  .ticker-track{display:flex;white-space:nowrap;animation:scrollTicker 28s linear infinite;padding:6px 0;}
+  .ticker-track span{padding-left:48px;}
+  @keyframes scrollTicker{0%{transform:translateX(100%);}100%{transform:translateX(-100%);}}
+
+  header{background:linear-gradient(180deg,var(--walnut) 0%, var(--walnut-dark) 100%);color:var(--parchment);padding:20px 5%;position:relative;z-index:5;}
+  .header-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .logo{font-family:'Lalezar',cursive;font-size:2.2rem;letter-spacing:1px;color:var(--gold-bright);display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--gold-bright);display:inline-block;}
+  .logo small{display:block;font-family:'Vazirmatn',sans-serif;font-size:0.66rem;color:var(--parchment-2);font-weight:400;letter-spacing:2px;}
+  .header-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .write-btn,.export-btn{font-weight:800;font-size:0.83rem;padding:10px 16px;border-radius:3px;display:flex;align-items:center;gap:6px;}
+  .write-btn{background:var(--gold);color:var(--walnut-dark);}
+  .write-btn:hover{background:var(--gold-bright);}
+  .export-btn{background:transparent;color:var(--gold-bright);border:1px solid var(--gold-bright);}
+  .export-btn:hover{background:rgba(230,194,88,0.12);}
+
+  nav{background:var(--gold);z-index:5;position:relative;}
+  .nav-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;}
+  nav button{padding:13px 20px;font-weight:700;font-size:0.9rem;color:var(--walnut-dark);background:transparent;border-left:1px solid rgba(43,51,32,0.15);transition:background .15s ease;}
+  nav button:hover{background:var(--gold-bright);}
+  nav button.active{background:var(--walnut-dark);color:var(--gold-bright);}
+
+  main{max-width:1180px;margin:0 auto;padding:36px 5% 10px;position:relative;z-index:1;min-height:50vh;}
+
+  .ink-divider{display:flex;align-items:center;gap:14px;margin:44px 0 22px;}
+  .ink-divider:first-child{margin-top:0;}
+  .ink-divider .blot{width:26px;height:26px;background:var(--walnut-dark);border-radius:60% 40% 55% 45% / 45% 55% 40% 60%;flex-shrink:0;position:relative;}
+  .ink-divider .blot::after{content:"";position:absolute;width:7px;height:7px;background:var(--walnut-dark);border-radius:50%;top:-6px;right:-3px;opacity:.6;}
+  .ink-divider h2{font-family:'Lalezar',cursive;font-size:1.5rem;color:var(--walnut-dark);white-space:nowrap;}
+  .ink-divider .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--walnut-mid),transparent);}
+
+  .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;}
+  .hero-main{background:var(--walnut-dark);color:var(--parchment);border-radius:4px;overflow:hidden;position:relative;min-height:400px;display:flex;align-items:flex-end;cursor:pointer;}
+  .hero-main .bg{position:absolute;inset:0;background:linear-gradient(0deg, rgba(20,24,13,0.95) 10%, rgba(20,24,13,0.25) 65%, rgba(20,24,13,0.55) 100%),linear-gradient(135deg, #4a5a33, #232b18 70%);}
+  .hero-main .content{position:relative;padding:30px;}
+  .tag{display:inline-block;background:var(--gold);color:var(--walnut-dark);font-size:0.7rem;font-weight:800;padding:4px 12px;border-radius:2px;margin-bottom:14px;}
+  .hero-main h1{font-size:1.8rem;font-weight:800;line-height:1.5;margin-bottom:10px;}
+  .hero-main p{color:var(--parchment-2);font-size:0.92rem;max-width:92%;}
+  .byline{margin-top:14px;font-size:0.76rem;color:var(--gold-bright);}
+
+  .hero-side{display:flex;flex-direction:column;gap:14px;}
+  .side-card{background:#fff;border:1px solid var(--line);border-radius:4px;display:flex;gap:12px;padding:12px;flex:1;align-items:center;cursor:pointer;}
+  .side-thumb{width:80px;height:66px;flex-shrink:0;border-radius:3px;background:linear-gradient(135deg,var(--gold),#a97f1c);}
+  .side-thumb.alt{background:linear-gradient(135deg,var(--walnut-mid),var(--walnut-dark));}
+  .side-card .cat{font-size:0.66rem;font-weight:800;color:var(--walnut-mid);margin-bottom:3px;}
+  .side-card h3{font-size:0.88rem;line-height:1.5;}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;}
+  .card .thumb{height:140px;position:relative;}
+  .card .body{padding:15px;flex:1;display:flex;flex-direction:column;}
+  .card .cat{font-size:0.66rem;font-weight:800;color:var(--gold);background:var(--walnut-dark);display:inline-block;padding:2px 9px;border-radius:2px;margin-bottom:9px;width:fit-content;}
+  .card h3{font-size:0.98rem;font-weight:700;line-height:1.6;margin-bottom:8px;}
+  .card p{font-size:0.84rem;color:#5a5540;flex:1;}
+  .card .meta{margin-top:12px;font-size:0.7rem;color:var(--walnut-mid);display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:9px;}
+  .empty-msg{padding:40px;text-align:center;color:var(--walnut-mid);background:#fff;border:1px dashed var(--line);border-radius:4px;}
+
+  .article-page{background:#fff;border:1px solid var(--line);border-radius:4px;padding:34px;max-width:820px;margin:0 auto;}
+  .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--walnut-mid);font-weight:700;font-size:0.85rem;margin-bottom:20px;}
+  .article-page .cat{font-size:0.7rem;font-weight:800;color:var(--gold);background:var(--walnut-dark);display:inline-block;padding:3px 11px;border-radius:2px;margin-bottom:14px;}
+  .article-page h1{font-family:'Lalezar',cursive;font-size:1.9rem;color:var(--walnut-dark);line-height:1.6;margin-bottom:10px;}
+  .article-page .meta-line{font-size:0.8rem;color:var(--walnut-mid);margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:18px;}
+  .article-page .excerpt{font-weight:700;font-size:1.05rem;color:var(--walnut);margin-bottom:16px;}
+  .article-page .full-body{font-size:0.98rem;color:#3a3626;white-space:pre-wrap;}
+  .article-actions{margin-top:30px;padding-top:18px;border-top:1px dashed var(--line);display:flex;gap:12px;}
+  .btn-danger{background:transparent;color:var(--danger);font-size:0.8rem;font-weight:700;border:1px solid var(--danger);padding:8px 14px;border-radius:3px;}
+  .btn-danger:hover{background:var(--danger);color:#fff;}
+
+  .form-wrap{background:#fff;border:1px solid var(--line);border-radius:4px;padding:30px;max-width:720px;margin:0 auto;}
+  .form-wrap h2{font-family:'Lalezar',cursive;color:var(--walnut-dark);font-size:1.6rem;margin-bottom:20px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:0.82rem;font-weight:700;color:var(--walnut);margin-bottom:6px;}
+  .field input, .field select, .field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:3px;font-family:'Vazirmatn',sans-serif;font-size:0.92rem;background:var(--parchment);color:var(--ink);}
+  .field textarea{resize:vertical;min-height:110px;line-height:1.8;}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  .field-row{display:flex;gap:12px;}
+  .field-row .field{flex:1;}
+  .form-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;}
+  .btn-primary{background:var(--gold);color:var(--walnut-dark);font-weight:800;padding:11px 24px;border-radius:3px;font-size:0.9rem;}
+  .btn-primary:hover{background:var(--gold-bright);}
+  .btn-secondary{background:transparent;color:var(--walnut-mid);font-weight:700;padding:11px 20px;border-radius:3px;font-size:0.9rem;border:1px solid var(--line);}
+  .btn-secondary:hover{background:var(--parchment-2);}
+  .form-note{font-size:0.78rem;color:var(--walnut-mid);margin-top:16px;}
+  .status-msg{font-size:0.82rem;padding:10px 14px;border-radius:3px;margin-bottom:16px;}
+  .status-msg.ok{background:#eaf1de;color:var(--walnut-dark);border:1px solid var(--walnut-mid);}
+
+  .split{display:grid;grid-template-columns:2fr 1fr;gap:30px;}
+  .list-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start;cursor:pointer;}
+  .list-row:first-child{padding-top:0;}
+  .list-num{font-family:'Lalezar',cursive;font-size:2rem;color:var(--gold);width:40px;flex-shrink:0;}
+  .list-row h3{font-size:0.98rem;margin-bottom:4px;}
+  .list-row span{font-size:0.76rem;color:var(--walnut-mid);}
+
+  aside{background:var(--walnut-dark);color:var(--parchment);border-radius:4px;padding:22px;height:fit-content;}
+  aside h4{font-family:'Lalezar',cursive;color:var(--gold-bright);font-size:1.15rem;margin-bottom:14px;border-bottom:1px solid rgba(230,194,88,0.3);padding-bottom:10px;}
+  .weather-row{display:flex;justify-content:space-between;font-size:0.84rem;padding:8px 0;border-bottom:1px dashed rgba(244,239,223,0.15);}
+  .weather-row:last-of-type{border-bottom:none;}
+
+  .notice-bar{background:var(--gold-bright);color:var(--walnut-dark);text-align:center;font-size:0.8rem;font-weight:700;padding:8px 12px;}
+
+  footer{margin-top:60px;background:var(--walnut-dark);color:var(--parchment-2);padding:30px 5%;text-align:center;font-size:0.8rem;position:relative;z-index:1;}
+  footer .fine{color:#8b9271;margin-top:8px;}
+  .loading{text-align:center;padding:60px;color:var(--walnut-mid);}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;}
+    .grid3{grid-template-columns:1fr;}
+    .split{grid-template-columns:1fr;}
+    .logo{font-size:1.8rem;}
+    .field-row{flex-direction:column;}
+    .article-page,.form-wrap{padding:20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice-bar">این نسخه از سایت را می‌نویسید. پیش از بستن صفحه، از دکمهٔ «دانلود نسخه نهایی» برای ذخیره و ارسال استفاده کنید.</div>
+
+<div class="ticker-bar">
+  <div class="ticker-label">فوری</div>
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" id="logoHome">
+      <span class="dot"></span>
+      اخبار رنگی
+      <small style="margin-right:8px;">درگاه خبری روزانه</small>
+    </div>
+    <div class="header-actions">
+      <button class="write-btn" id="writeBtn">✎ نوشتن خبر جدید</button>
+      <button class="export-btn" id="exportBtn">⭳ دانلود نسخه نهایی</button>
+    </div>
+  </div>
+</header>
+
+<nav><div class="nav-inner" id="navInner"></div></nav>
+
+<main id="main"><div class="loading">در حال بارگذاری اخبار…</div></main>
+
+<footer>
+  <div>اخبار رنگی — درگاه خبری مستقل</div>
+  <div class="fine">این فایل کاملاً مستقل است و روی هر مرورگری قابل باز شدن است.</div>
+</footer>
+
+<script type="application/json" id="seedData">[
+  {"id":"a1","title":"افتتاح خط جدید مترو، سفرهای شهری را کوتاه‌تر می‌کند","category":"جامعه","excerpt":"مسئولان شهری از راه‌اندازی رسمی خط تازه مترو خبر دادند که قرار است زمان تردد در ساعات پرترافیک را به‌طور محسوسی کاهش دهد.","body":"مسئولان شهری از راه‌اندازی رسمی خط تازه مترو خبر دادند که قرار است زمان تردد در ساعات پرترافیک را به‌طور محسوسی کاهش دهد.\n\nبر اساس اعلام رسمی، این خط پس از چند سال ساخت‌وساز، ایستگاه‌های اصلی مناطق شرقی شهر را به مرکز متصل می‌کند و انتظار می‌رود بار ترافیکی معابر اصلی را کاهش دهد.","featured":true,"date":"","views":1240},
+  {"id":"a2","title":"رشد صادرات محصولات کشاورزی در فصل تابستان","category":"اقتصاد","excerpt":"آمار جدید نشان می‌دهد صادرات محصولات کشاورزی نسبت به مدت مشابه سال گذشته رشد داشته است.","body":"آمار جدید نشان می‌دهد صادرات محصولات کشاورزی نسبت به مدت مشابه سال گذشته رشد داشته است. کارشناسان این روند را ناشی از بهبود شرایط آب‌وهوایی و افزایش تقاضای بازارهای منطقه‌ای می‌دانند.","featured":false,"date":"","views":980},
+  {"id":"a3","title":"نتایج هفته پایانی لیگ برتر و جدول رده‌بندی","category":"ورزش","excerpt":"هفته پایانی رقابت‌های لیگ برتر با نتایج نزدیک همراه بود و رقابت برای سهمیه‌های آسیایی تا واپسین دقایق ادامه داشت.","body":"هفته پایانی رقابت‌های لیگ برتر با نتایج نزدیک همراه بود و رقابت برای سهمیه‌های آسیایی تا واپسین دقایق ادامه داشت. جدول نهایی رده‌بندی تا پایان هفته نهایی مشخص نخواهد شد.","featured":false,"date":"","views":845},
+  {"id":"a4","title":"جشنواره موسیقی محلی با استقبال گسترده به کار خود پایان داد","category":"فرهنگ و هنر","excerpt":"برگزارکنندگان اعلام کردند دوره آینده جشنواره با تنوع بیشتری از گروه‌های موسیقی منطقه‌ای برگزار خواهد شد.","body":"برگزارکنندگان اعلام کردند دوره آینده جشنواره با تنوع بیشتری از گروه‌های موسیقی منطقه‌ای برگزار خواهد شد. استقبال امسال نسبت به دوره قبل افزایش قابل توجهی داشته است.","featured":false,"date":"","views":612},
+  {"id":"a5","title":"معرفی نسل تازه خودروهای برقی داخلی در نمایشگاه","category":"فناوری","excerpt":"چند شرکت داخلی محصولات تازه خود در حوزه خودروهای برقی را در نمایشگاه امسال رونمایی کردند.","body":"چند شرکت داخلی محصولات تازه خود در حوزه خودروهای برقی را در نمایشگاه امسال رونمایی کردند. این خودروها با تمرکز بر کاهش هزینه نگهداری طراحی شده‌اند.","featured":false,"date":"","views":530}
+]</script>
+
+<script>
+const CATS = ["سیاست","اقتصاد","ورزش","فرهنگ و هنر","فناوری","جامعه"];
+const THUMB_STYLES = [
+  "linear-gradient(150deg,#5c6b3f,#2b3320)",
+  "linear-gradient(150deg,#c9a227,#8f6c17)",
+  "linear-gradient(150deg,#6b7a4a,#2b3320)"
+];
+
+let articles = [];
+let state = { view: "home", category: null, articleId: null };
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function faDate(){ return new Date().toLocaleDateString('fa-IR', { weekday:'long', year:'numeric', month:'long', day:'numeric' }); }
+function escapeHtml(s){ const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+function thumbStyle(i){ return THUMB_STYLES[i % THUMB_STYLES.length]; }
+
+function loadArticles(){
+  try{
+    const raw = document.getElementById('seedData').textContent;
+    articles = JSON.parse(raw);
+    articles.forEach(a=>{ if(!a.date) a.date = faDate(); });
+  }catch(e){ articles = []; }
+  render();
+}
+
+function goHome(){ state = { view:"home", category:null, articleId:null }; render(); }
+function goCategory(cat){ state = { view:"category", category:cat, articleId:null }; render(); }
+function openArticle(id){ state = { view:"article", category:null, articleId:id }; window.scrollTo(0,0); render(); }
+function openWrite(){ state = { view:"write", category:null, articleId:null }; window.scrollTo(0,0); render(); }
+
+document.getElementById('logoHome').addEventListener('click', goHome);
+document.getElementById('writeBtn').addEventListener('click', openWrite);
+document.getElementById('exportBtn').addEventListener('click', exportSite);
+
+function exportSite(){
+  document.getElementById('seedData').textContent = JSON.stringify(articles);
+  const htmlStr = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([htmlStr], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'akhbar-rangi.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderNav(){
+  const nav = document.getElementById('navInner');
+  nav.innerHTML = '';
+  const all = document.createElement('button');
+  all.textContent = "صفحه نخست";
+  all.className = state.view==='home' ? 'active' : '';
+  all.addEventListener('click', goHome);
+  nav.appendChild(all);
+  CATS.forEach(c=>{
+    const b = document.createElement('button');
+    b.textContent = c;
+    b.className = (state.view==='category' && state.category===c) ? 'active' : '';
+    b.addEventListener('click', ()=>goCategory(c));
+    nav.appendChild(b);
+  });
+}
+
+function renderTicker(){
+  document.getElementById('tickerTrack').innerHTML = articles.slice(0,6).map(a => `<span>${escapeHtml(a.title)}</span>`).join('');
+}
+
+function cardHtml(a, i){
+  return `<article class="card" data-id="${a.id}">
+      <div class="thumb" style="background:${thumbStyle(i)}"></div>
+      <div class="body">
+        <span class="cat">${escapeHtml(a.category)}</span>
+        <h3>${escapeHtml(a.title)}</h3>
+        <p>${escapeHtml(a.excerpt)}</p>
+        <div class="meta"><span>${escapeHtml(a.date||'')}</span><span>${a.views||0} بازدید</span></div>
+      </div>
+    </article>`;
+}
+
+function attachCardHandlers(root){
+  root.querySelectorAll('[data-id]').forEach(el=>{
+    el.addEventListener('click', ()=>openArticle(el.getAttribute('data-id')));
+  });
+}
+
+function renderHome(){
+  const main = document.getElementById('main');
+  if(articles.length === 0){
+    main.innerHTML = `<div class="empty-msg">هنوز خبری منتشر نشده. با دکمه «نوشتن خبر جدید» اولین خبر را بنویسید.</div>`;
+    return;
+  }
+  const featured = articles.find(a=>a.featured) || articles[0];
+  const rest = articles.filter(a=>a.id!==featured.id);
+  const sideItems = rest.slice(0,3);
+  const gridItems = rest.slice(3,6);
+  const mostViewed = [...articles].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,5);
+
+  main.innerHTML = `
+    <section class="hero">
+      <div class="hero-main" data-id="${featured.id}">
+        <div class="bg"></div>
+        <div class="content">
+          <span class="tag">ویژه</span>
+          <h1>${escapeHtml(featured.title)}</h1>
+          <p>${escapeHtml(featured.excerpt)}</p>
+          <div class="byline">${escapeHtml(featured.category)} — ${escapeHtml(featured.date||'')}</div>
+        </div>
+      </div>
+      <div class="hero-side">
+        ${sideItems.map((a,i)=>`<div class="side-card" data-id="${a.id}">
+            <div class="side-thumb ${i%2? 'alt':''}"></div>
+            <div><div class="cat">${escapeHtml(a.category)}</div><h3>${escapeHtml(a.title)}</h3></div>
+          </div>`).join('')}
+      </div>
+    </section>
+    ${gridItems.length? `
+    <div class="ink-divider"><div class="blot"></div><h2>تازه‌ترین اخبار</h2><div class="rule"></div></div>
+    <section class="grid3">${gridItems.map((a,i)=>cardHtml(a,i)).join('')}</section>` : ''}
+    <div class="ink-divider"><div class="blot"></div><h2>پربازدیدترین‌ها</h2><div class="rule"></div></div>
+    <section class="split">
+      <div class="list">
+        ${mostViewed.map((a,i)=>`<div class="list-row" data-id="${a.id}">
+            <div class="list-num">${String(i+1).padStart(2,'0')}</div>
+            <div><h3>${escapeHtml(a.title)}</h3><span>${escapeHtml(a.category)} · ${a.views||0} بازدید</span></div>
+          </div>`).join('')}
+      </div>
+      <aside>
+        <h4>آب و هوای امروز</h4>
+        <div class="weather-row"><span>صبح</span><span>۲۴°</span></div>
+        <div class="weather-row"><span>ظهر</span><span>۳۱°</span></div>
+        <div class="weather-row"><span>عصر</span><span>۲۷°</span></div>
+        <div class="weather-row"><span>شب</span><span>۲۰°</span></div>
+      </aside>
+    </section>`;
+  attachCardHandlers(main);
+}
+
+function renderCategory(){
+  const main = document.getElementById('main');
+  const items = articles.filter(a=>a.category === state.category);
+  main.innerHTML = `<div class="ink-divider"><div class="blot"></div><h2>${escapeHtml(state.category)}</h2><div class="rule"></div></div>
+    ${items.length ? `<section class="grid3">${items.map((a,i)=>cardHtml(a,i)).join('')}</section>` : `<div class="empty-msg">هنوز خبری در این دسته منتشر نشده.</div>`}`;
+  attachCardHandlers(main);
+}
+
+function renderArticle(){
+  const main = document.getElementById('main');
+  const a = articles.find(x=>x.id === state.articleId);
+  if(!a){ main.innerHTML = `<div class="empty-msg">این خبر پیدا نشد.</div>`; return; }
+  if(!a._viewed){ a.views = (a.views||0) + 1; a._viewed = true; }
+  main.innerHTML = `
+    <a class="back-link" id="backLink">← بازگشت</a>
+    <div class="article-page">
+      <span class="cat">${escapeHtml(a.category)}</span>
+      <h1>${escapeHtml(a.title)}</h1>
+      <div class="meta-line">${escapeHtml(a.date||'')} · ${a.views||0} بازدید</div>
+      <div class="excerpt">${escapeHtml(a.excerpt)}</div>
+      <div class="full-body">${escapeHtml(a.body)}</div>
+      <div class="article-actions"><button class="btn-danger" id="deleteBtn">حذف این خبر</button></div>
+    </div>`;
+  document.getElementById('backLink').addEventListener('click', goHome);
+  document.getElementById('deleteBtn').addEventListener('click', ()=>{
+    if(confirm('این خبر حذف شود؟')){
+      articles = articles.filter(x=>x.id !== a.id);
+      goHome();
+    }
+  });
+}
+
+function renderWrite(justPublished){
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div class="form-wrap">
+      <h2>نوشتن خبر جدید</h2>
+      ${justPublished ? `<div class="status-msg ok">خبر منتشر شد. برای ذخیره در فایل نهایی، «دانلود نسخه نهایی» را در بالای صفحه بزنید.</div>` : ''}
+      <form id="articleForm">
+        <div class="field"><label>عنوان خبر</label><input type="text" id="f_title" required></div>
+        <div class="field-row">
+          <div class="field"><label>دسته‌بندی</label>
+            <select id="f_cat">${CATS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select>
+          </div>
+          <div class="field" style="flex:0 0 160px;"><label>خبر ویژه؟</label>
+            <select id="f_featured"><option value="no">خیر</option><option value="yes">بله</option></select>
+          </div>
+        </div>
+        <div class="field"><label>خلاصه خبر (زیر تیتر)</label><textarea id="f_excerpt" required style="min-height:70px;"></textarea></div>
+        <div class="field"><label>متن کامل خبر</label><textarea id="f_body" required></textarea></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">انتشار خبر</button>
+          <button type="button" class="btn-secondary" id="cancelBtn">انصراف</button>
+        </div>
+        <div class="form-note">خبر منتشرشده بلافاصله در صفحه نخست دیده می‌شود. برای اینکه در فایل نهایی هم بماند، پیش از ارسال فایل، دکمه «دانلود نسخه نهایی» را بزنید.</div>
+      </form>
+    </div>`;
+  document.getElementById('cancelBtn').addEventListener('click', goHome);
+  document.getElementById('articleForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const title = document.getElementById('f_title').value.trim();
+    const excerpt = document.getElementById('f_excerpt').value.trim();
+    const body = document.getElementById('f_body').value.trim();
+    const category = document.getElementById('f_cat').value;
+    const featured = document.getElementById('f_featured').value === 'yes';
+    if(!title || !excerpt || !body) return;
+    if(featured){ articles.forEach(a=>a.featured=false); }
+    articles.unshift({ id: uid(), title, category, excerpt, body, featured, date: faDate(), views: 0 });
+    renderWrite(true);
+    renderTicker();
+  });
+}
+
+function render(){
+  renderNav();
+  renderTicker();
+  if(state.view === 'home') renderHome();
+  else if(state.view === 'category') renderCategory();
+  else if(state.view === 'article') renderArticle();
+  else if(state.view === 'write') renderWrite(false);
+}
+
+loadArticles();
+</script>
+</body>
+</html>
